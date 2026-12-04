@@ -1,0 +1,66 @@
+# Build, test, pack and publish the NuGet packages with NuGet Trusted Publishing (no stored API key: GitHub's OIDC token is
+# exchanged for a short-lived NuGet key). The nuget.org policy names this repository and this file (publish.yml).
+#
+# Publish:   git tag v0.1.0-alpha && git push origin v0.1.0-alpha     (the package version is the tag without the "v")
+# Dry run:   Actions > publish > Run workflow (builds, tests and packs; uploads the packages as an artifact, pushes nothing)
+name: publish
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # required for the NuGet login (OIDC)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Version
+        id: version
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            v="${GITHUB_REF_NAME#v}"
+          else
+            v="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/Directory.Build.props)-ci.${GITHUB_RUN_NUMBER}"
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Package version: $v"
+
+      - name: Test
+        run: dotnet test -c Release
+
+      - name: Pack
+        shell: bash
+        run: |
+          for p in Core Onnx Tracking Cli; do
+            dotnet pack src/Emplaca.$p -c Release -o out -p:Version=${{ steps.version.outputs.version }}
+          done
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ steps.version.outputs.version }}
+          path: out/*
+
+      - name: NuGet login (OIDC)
+        if: github.ref_type == 'tag'
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: Davizaun
+
+      - name: Push to nuget.org
+        if: github.ref_type == 'tag'
+        run: dotnet nuget push "out/*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate --timeout 1800
