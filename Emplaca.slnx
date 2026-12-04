@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Emplaca.Core/Emplaca.Core.csproj" />
+    <Project Path="src/Emplaca.Cli/Emplaca.Cli.csproj" />
+    <Project Path="src/Emplaca.Onnx/Emplaca.Onnx.csproj" />
+    <Project Path="src/Emplaca.Tracking/Emplaca.Tracking.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Emplaca.Cli.Tests/Emplaca.Cli.Tests.csproj" />
+    <Project Path="tests/Emplaca.Core.Tests/Emplaca.Core.Tests.csproj" />
+    <Project Path="tests/Emplaca.Onnx.Tests/Emplaca.Onnx.Tests.csproj" />
+    <Project Path="tests/Emplaca.Tracking.Tests/Emplaca.Tracking.Tests.csproj" />
+  </Folder>
+</Solution>

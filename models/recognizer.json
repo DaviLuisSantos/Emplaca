@@ -1,0 +1,17 @@
+{
+  "input": "image",
+  "output": "probs",
+  "input_shape": [
+    null,
+    1,
+    64,
+    192
+  ],
+  "output_shape": [
+    null,
+    7,
+    36
+  ],
+  "alphabet": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "preprocess": "grayscale, resize to 192x64 (INTER_AREA when shrinking, bicubic otherwise), divide by 255"
+}

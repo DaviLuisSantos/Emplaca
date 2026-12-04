@@ -1,0 +1,8 @@
+Emplaca
+Copyright 2026 Davi Luis
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The fonts in training/fonts and training/fonts_holdout are third-party works
+distributed under the SIL Open Font License 1.1; see the OFL-*.txt file next
+to each font. They are used only to render synthetic training plates.

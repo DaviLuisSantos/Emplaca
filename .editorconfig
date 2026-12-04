@@ -1,0 +1,20 @@
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+end_of_line = crlf
+insert_final_newline = true
+charset = utf-8
+
+[*.{csproj,props,targets,slnx,json,yml,yaml}]
+indent_size = 2
+
+[*.py]
+end_of_line = lf
+
+[tests/**.cs]
+# Underscore-separated test names are intentional (Behavior_under_condition).
+dotnet_diagnostic.CA1707.severity = none
+# Inline expected arrays in assertions are fine.
+dotnet_diagnostic.CA1861.severity = none

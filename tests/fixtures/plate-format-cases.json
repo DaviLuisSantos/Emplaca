@@ -1,0 +1,31 @@
+{
+  "$comment": "Shared plate-format test vectors. Consumed by tests/Emplaca.Core.Tests (C#) and training/tests (Python) so both implementations of the format rules stay in sync.",
+  "valid": [
+    { "text": "ABC1234", "format": "legacy" },
+    { "text": "ZZZ9999", "format": "legacy" },
+    { "text": "AAA0000", "format": "legacy" },
+    { "text": "ABC1D23", "format": "mercosul" },
+    { "text": "BRA2E19", "format": "mercosul" },
+    { "text": "AAA0A00", "format": "mercosul" },
+    { "text": "ZZZ9Z99", "format": "mercosul" }
+  ],
+  "invalid": [
+    "",
+    "ABC123",
+    "ABC12345",
+    "AB1C234",
+    "1BC1234",
+    "ABCD234",
+    "ABC1DE3",
+    "ABC1D2E",
+    "abc1234",
+    "ABC-1234"
+  ],
+  "toMercosul": [
+    { "from": "ABC1034", "to": "ABC1A34" },
+    { "from": "ABC1134", "to": "ABC1B34" },
+    { "from": "ABC1234", "to": "ABC1C34" },
+    { "from": "ABC1934", "to": "ABC1J34" },
+    { "from": "ABC1D23", "to": "ABC1D23" }
+  ]
+}
